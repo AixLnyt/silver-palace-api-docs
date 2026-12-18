@@ -213,11 +213,13 @@ The front end uses `level` as an index into the style names below (✅ `levelCla
 
 | Value | Style name | Meaning |
 |---|---|---|
-| `0` | `normal` | Normal |
-| `1` | `purple` | Purple |
-| `2` | `purple-up` | Purple, 🔶 presumably featured |
-| `3` | `yellow` | Gold |
-| `4` | `yellow-up` | Gold, 🔶 presumably featured |
+| `0` | `normal` | 3-star |
+| `1` | `purple` | 4-star |
+| `2` | `purple-up` | Featured 4-star |
+| `3` | `yellow` | 5-star |
+| `4` | `yellow-up` | Featured 5-star |
+
+✅ In actual records, `2` and `4` appear only in Limited-Time types; the same item is `1` in a Standard type and `2` when featured in a Limited-Time type (few samples for `4`). 🔶 Star counts are inferred from record distribution and public sources.
 
 **Error response**
 
@@ -256,14 +258,14 @@ The entries of the in-game "Revelation Type" drop-down map to `pool_id` as follo
 | `pool_id` | Type (zh-TW) | English | Purpose | Status |
 |---|---|---|---|---|
 | `2001` | 限時劇目 | Limited-Time Repertoire | Limited character pool | ✅ |
-| `3001` | 限時獨白 | Limited-Time Monologue | Limited signature-weapon pool | ✅ |
+| `3001` | 限時獨白 | Limited-Time Monologue | Limited weapon pool | ✅ |
 | `1001` | 固定劇目 | Standard Repertoire | Standard character pool | ✅ |
-| `1002` | 固定獨白 | Standard Monologue | Standard signature-weapon pool | ✅ |
-| `4001` | 首演劇目 | (not seen) | Beginner character pool | 🔶 |
+| `1002` | 固定獨白 | Standard Monologue | Standard weapon pool | ✅ |
+| `4001` | 首演劇目 | Debut Performance | Beginner character pool | ✅ |
 
 - ✅ means the link was compared with the game screen (the type selected in the drop-down versus the `pool_id` in the link).
 - The "Purpose" column is supplementary information and is not data returned by the API.
-- 🔶 `4001`: this ID has not yet been verified from a link. **On an account that has completed the Premiere pool (首演劇目), the drop-down only lists the 4 types above** (✅ screenshots of the English and Japanese UI), so its records cannot be viewed after completion. Whether the entry appears for accounts that have not completed it is unverified.
+- ✅ `4001` is verified by the `pool_id` in the link and by actual records. Accounts that have not completed the Debut Performance pool see the entry in the menu; **after completion the drop-down only lists the other 4 types**, so its records can no longer be viewed.
 - The `pool_type_name` in the response is authoritative.
 
 ---
@@ -274,12 +276,12 @@ The entries of the in-game "Revelation Type" drop-down map to `pool_id` as follo
 |---|---|
 | Page size | ✅ 5 records |
 | Paging style | ✅ Cursor-based. Pages must be fetched in order; you cannot jump to page N |
-| Retention | Per the page's description text (`desc`): the last 6 months |
-| Delay | Per the page's description text (`desc`): new entries take roughly 1 hour to appear |
-| Timezone | Per the page's description text (`desc`): times follow the timezone of the account's server |
+| Retention | ✅ Revelation history for the last 6 months can be queried |
+| Delay | ✅ History queries lag by roughly 1 hour |
+| Timezone | ✅ Times shown follow the timezone of the account's server |
 | Order | ✅ Newest first |
 | 10-pull batches | ✅ The 10 records of one 10-pull share an identical `date`, and there is no unique ID, so the order inside a batch cannot be recovered |
-| Name language | 🔶 `pool_type_name`, `item_name`, and similar names presumably vary with `lang`; keep this in mind when merging data fetched in different languages |
+| Name language | ✅ `pool_type_name`, `item_name`, and similar names vary with `lang`; keep this in mind when merging data fetched in different languages |
 
 > Because there is no unique ID, merging data from different runs cannot de-duplicate on time and name alone. Using "the n-th record with the same `date`, `item_type_name`, `item_name`, and `level`" as a helper key works.
 
@@ -334,8 +336,9 @@ The Revelation-related terms come from the page's front-end script and the in-ga
 | 限時獨白 | Limited-Time Monologue | 期間限定モノローグ | ✅ In-game menu |
 | 固定劇目 | Standard Repertoire | 常設演目 | ✅ In-game menu |
 | 固定獨白 | Standard Monologue | 常設モノローグ | ✅ In-game menu |
-| 首演劇目 | (not seen) | (not seen) | Not in the menu after completion |
-| 動機 | Motive | — | English per a third-party wiki; actual role not confirmed |
+| 首演劇目 | Debut Performance | 初舞台の演目 | ✅ Game menu and responses; not in the menu after completion |
+| 動機 | Motive | モーティヴ | ✅ `item_type_name` in responses; means weapon |
+| 角色 | Character | キャラクター | ✅ `item_type_name` in responses |
 
 ---
 
@@ -343,11 +346,9 @@ The Revelation-related terms come from the page's front-end script and the in-ga
 
 - ❓ Token lifetime, and whether it can be used only once
 - ❓ Whether a ticket is strictly single-use or simply very short-lived
+- 🔶 After one successful retrieval, further attempts often return `invalid_ticket` until the game is restarted (observed; cause unconfirmed)
 - ❓ Which fields `sign` covers, and its algorithm
 - ❓ What triggers `invalid_time`
-- 🔶 The ID of `4001` (Premiere pool), and whether the entry shows up before it is completed
-- 🔶 Whether `level` values `2` and `4` mean "featured"
-- 🔶 Whether names in responses vary with `lang`
 - ❓ Whether the mobile and emulator versions use the same endpoints
 
 Issues and PRs are welcome. Before reporting, replace `ticket`, `sign`, `token`, `udid`, `user_id`, and `role_id` with placeholders.
