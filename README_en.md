@@ -4,7 +4,7 @@
 ![game](https://img.shields.io/badge/game-Silver_Palace-8A2BE2)
 ![docs](https://img.shields.io/badge/docs-zh--TW_%7C_EN-blue)
 ![last verified](https://img.shields.io/badge/last_verified-2026--12-brightgreen)
-![license](https://img.shields.io/github/license/AixLnyt/silver-palace-api-docs)
+![license](https://img.shields.io/github/license/AixLnyt/silver-palace-toolkit)
 
 [繁體中文](README.md) | **English**
 
@@ -21,16 +21,16 @@ An unofficial write-up of how the game's in-game web pages work, together with e
 | Item | Description | Status |
 |---|---|---|
 | [Gacha Record API Docs](docs/gacha_en.md) ([繁體中文](docs/gacha.md)) | Authentication flow, endpoints, parameters, response structure, and limits of the Revelation Records page | ✅ Done |
-| [Android export app](tools/android/) | Copy text from the in-game error screen; the app fetches and exports JSON | 🔶 Written, not yet build-verified |
+| [Android export app](tools/android/) | Copy text from the in-game error screen; the app fetches and exports JSON | 🚧 Builds, not yet tested on a device |
 | [Export JSON format](docs/export-format.md) (Traditional Chinese) | File format shared by both export tools | ✅ Defined |
-| [Windows export script](tools/windows/) | PowerShell script that exports JSON | 🔶 Output format updated, not yet tested |
-| Account game data | How other endpoints are obtained, and their docs | ❓ Not started |
+| [Windows export script](tools/windows/) | PowerShell script that exports JSON | 🚧 Output format updated, not yet tested |
+| Account game data | How other endpoints are obtained, and their docs | ❌ Not started |
 
-Legend: ✅ verified, 🔶 inferred or not fully verified, ❓ unverified.
+Status: ✅ done / supported, 🚧 in progress, ❌ not supported / not done. (The docs under `docs/` use ✅ verified, 🔶 inferred, ❓ unverified separately, to show how reliable each fact is.)
 
 ## Downloads
 
-- **Android app**: download the APK from [Releases](https://github.com/AixLnyt/silver-palace-api-docs/releases). Installing requires allowing apps from unknown sources.
+- **Android app**: download `sp-gacha-export.apk` from the [latest build page](https://github.com/AixLnyt/silver-palace-toolkit/releases/tag/latest) (rebuilt automatically on every update). Installing requires allowing apps from unknown sources.
 - **Windows script**: [`tools/windows/sp_gacha.ps1`](tools/windows/sp_gacha.ps1). See the [guide](tools/windows/README.md) (Traditional Chinese).
 
 ## Layout

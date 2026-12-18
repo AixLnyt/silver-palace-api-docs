@@ -48,7 +48,7 @@ class MainActivity : Activity() {
             textSize = 24f
         })
         col.addView(TextView(this).apply {
-            text = "1. 以 Rethink 封鎖 pd-release-asia-gacha.silverpalacegame.com 並啟動。\n" +
+            text = "1. 以 Rethink 封鎖 pd-release-asia-gacha.silverpalacegame.com 並啟動，再到 Rethink 的「應用程式」把本 App 設為略過（否則本 App 也會被擋）。\n" +
                 "2. 在遊戲內打開破幕紀錄，出現「網頁無法使用」後，長按文字、全選並複製。整段複製即可，不必整理。\n" +
                 "3. 回到本 App，會自動讀取並抓取；也可貼在下方後按「開始」。\n" +
                 "4. 抓取成功後按「儲存 JSON」選擇位置。\n" +
@@ -147,6 +147,10 @@ class MainActivity : Activity() {
                 }
             } catch (e: GachaException) {
                 runOnUiThread { log("失敗：${e.message}") }
+            } catch (e: java.net.ConnectException) {
+                runOnUiThread { log("失敗：無法連線到抽卡伺服器。若使用 Rethink 封鎖網域，請在 Rethink 的「應用程式」中把本 App 設為略過；否則請檢查網路。") }
+            } catch (e: java.net.UnknownHostException) {
+                runOnUiThread { log("失敗：無法解析抽卡伺服器的網域。若使用 Rethink 封鎖網域，請在 Rethink 的「應用程式」中把本 App 設為略過；否則請檢查網路。") }
             } catch (e: Exception) {
                 runOnUiThread { log("失敗：${e.javaClass.simpleName} ${e.message ?: ""}") }
             } finally {

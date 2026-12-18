@@ -6,7 +6,7 @@
 ![type](https://img.shields.io/badge/type-API_docs-informational)
 ![docs](https://img.shields.io/badge/docs-zh--TW_%7C_EN-blue)
 ![last verified](https://img.shields.io/badge/last_verified-2026--12-brightgreen)
-![license](https://img.shields.io/github/license/AixLnyt/silver-palace-api-docs)
+![license](https://img.shields.io/github/license/AixLnyt/silver-palace-toolkit)
 
 [繁體中文](gacha.md) | **English**
 

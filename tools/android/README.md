@@ -10,6 +10,7 @@ API 的運作方式見[抽卡紀錄 API 文件](../../docs/gacha.md)。
 ## 使用方式
 
 1. 安裝 [Rethink](https://github.com/celzero/rethink-app)，於「防火牆 → 網域規則」新增並封鎖 `pd-release-asia-gacha.silverpalacegame.com`，回首頁按「開始」啟動。
+   在 Rethink 的「應用程式」清單找到本 App，設為略過（Bypass），否則本 App 的連線也會被封鎖。
 2. 完全關閉遊戲後重開，打開破幕紀錄，畫面會顯示「網頁無法使用」。
 3. 長按該段文字，全選並複製。整段複製即可，不必手動整理。
 4. 切回本 App。App 會自動讀取剪貼簿並抓取；也可以貼在輸入框後按「開始」。
