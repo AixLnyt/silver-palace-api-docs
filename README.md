@@ -21,7 +21,7 @@
 | 項目 | 說明 | 狀態 |
 |---|---|---|
 | [抽卡紀錄 API 文件](docs/gacha.md)（[English](docs/gacha_en.md)） | 破幕紀錄的驗證流程、端點、參數、回應結構與限制 | ✅ 已完成 |
-| [Android 匯出 App](tools/android/) | 從遊戲錯誤畫面複製文字，自動抓取並匯出 JSON | 🚧 已可建置，尚未實測 |
+| [Android 匯出 App](tools/android/) | 從遊戲錯誤畫面複製文字，自動抓取並匯出 JSON | ✅ 已實測（搭配 Rethink）；🚧 內建攔截尚未實測 |
 | [匯出 JSON 格式](docs/export-format.md) | 兩個匯出工具共用的檔案格式 | ✅ 已定義 |
 | [Windows 匯出腳本](tools/windows/) | PowerShell 腳本，匯出 JSON | 🚧 輸出格式已更新，尚未實測 |
 | 帳號遊戲資料 | 其他端點的取得方式與文件 | ❌ 尚未開始 |
