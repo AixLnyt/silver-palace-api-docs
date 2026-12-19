@@ -21,7 +21,7 @@ An unofficial write-up of how the game's in-game web pages work, together with e
 | Item | Description | Status |
 |---|---|---|
 | [Gacha Record API Docs](docs/gacha_en.md) ([繁體中文](docs/gacha.md)) | Authentication flow, endpoints, parameters, response structure, and limits of the Revelation Records page | ✅ Done |
-| [Android export app](tools/android/) | Copy text from the in-game error screen; the app fetches and exports JSON | ✅ Tested with Rethink; 🚧 built-in interception not yet tested |
+| [Android export app](tools/android/) | Copy text from the in-game error screen; the app fetches and exports JSON | ✅ Tested (built-in interception and Rethink) |
 | [Export JSON format](docs/export-format.md) (Traditional Chinese) | File format shared by both export tools | ✅ Defined |
 | [Windows export script](tools/windows/) | PowerShell script that exports JSON | 🚧 Output format updated, not yet tested |
 | Account game data | How other endpoints are obtained, and their docs | ❌ Not started |

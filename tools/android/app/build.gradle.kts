@@ -11,8 +11,20 @@ android {
         applicationId = "dev.sp.gachaexport"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        // 每次建置遞增，才能直接覆蓋安裝
+        val run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        versionCode = run
+        versionName = "0.1.$run"
+    }
+
+    // 固定除錯簽章，讓每次建置的 APK 都能直接覆蓋安裝（此金鑰為公開，僅用於除錯版）
+    signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {

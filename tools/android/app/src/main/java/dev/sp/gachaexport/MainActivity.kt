@@ -138,7 +138,24 @@ class MainActivity : Activity() {
         col.addView(saveBtn)
 
         setContentView(ScrollView(this).apply { addView(col) })
+
+        // 還原被系統回收前的狀態（避免抓到的資料遺失）
+        if (savedInstanceState != null) {
+            status.text = savedInstanceState.getString("status") ?: ""
+            pendingJson = savedInstanceState.getString("json")
+            pendingName = savedInstanceState.getString("name") ?: pendingName
+            savedInstanceState.getStringArrayList("tickets")?.let { usedTickets.addAll(it) }
+            if (pendingJson != null) saveBtn.visibility = View.VISIBLE
+        }
         refreshVpnState()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("status", status.text.toString())
+        pendingJson?.takeIf { it.length < 200_000 }?.let { outState.putString("json", it) }
+        outState.putString("name", pendingName)
+        outState.putStringArrayList("tickets", ArrayList(usedTickets))
     }
 
     override fun onResume() {
